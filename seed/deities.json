@@ -1,0 +1,78 @@
+{
+  "$schema": "../schemas/types.ts#Deity",
+  "_note": "PLACEHOLDER PANTHEON. Names and identities are TBD per PRD §23. Do not ship without an accepted ADR replacing these.",
+  "deities": [
+    {
+      "id": "00000000-0000-0000-0000-0000000000d1",
+      "name": "Brennan the Coinmaker",
+      "domain": "trade",
+      "alignment": "lawful-neutral",
+      "rivalDeityIds": ["00000000-0000-0000-0000-0000000000d2"],
+      "passiveBoonId": "deity.boon.trade-markup",
+      "signatureBoonId": "deity.chosen.silver-tongue"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000000d2",
+      "name": "Vix the Veiled",
+      "domain": "trickery",
+      "alignment": "chaotic-neutral",
+      "rivalDeityIds": ["00000000-0000-0000-0000-0000000000d1", "00000000-0000-0000-0000-0000000000d6"],
+      "passiveBoonId": "deity.boon.shadow-step",
+      "signatureBoonId": "deity.chosen.untraced"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000000d3",
+      "name": "Halgrim Forge-Father",
+      "domain": "forge",
+      "alignment": "lawful-good",
+      "rivalDeityIds": [],
+      "passiveBoonId": "deity.boon.steady-hand",
+      "signatureBoonId": "deity.chosen.unbroken"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000000d4",
+      "name": "Sila of the Green",
+      "domain": "nature",
+      "alignment": "neutral-good",
+      "rivalDeityIds": ["00000000-0000-0000-0000-0000000000d8"],
+      "passiveBoonId": "deity.boon.tracker",
+      "signatureBoonId": "deity.chosen.thornward"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000000d5",
+      "name": "Alaric the Just",
+      "domain": "justice",
+      "alignment": "lawful-good",
+      "rivalDeityIds": ["00000000-0000-0000-0000-0000000000d2"],
+      "passiveBoonId": "deity.boon.witness",
+      "signatureBoonId": "deity.chosen.verdict"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000000d6",
+      "name": "Mara the Watching Flame",
+      "domain": "knowledge",
+      "alignment": "true-neutral",
+      "rivalDeityIds": ["00000000-0000-0000-0000-0000000000d2"],
+      "passiveBoonId": "deity.boon.lorekeeper",
+      "signatureBoonId": "deity.chosen.illuminate"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000000d7",
+      "name": "Theron of the Crimson Banner",
+      "domain": "war",
+      "alignment": "chaotic-neutral",
+      "rivalDeityIds": ["00000000-0000-0000-0000-0000000000d5"],
+      "passiveBoonId": "deity.boon.warband",
+      "signatureBoonId": "deity.chosen.bannerheart"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000000d8",
+      "name": "Korvash, Hunger of the Hollow",
+      "domain": "death",
+      "alignment": "neutral-evil",
+      "rivalDeityIds": ["00000000-0000-0000-0000-0000000000d3", "00000000-0000-0000-0000-0000000000d4"],
+      "passiveBoonId": "deity.boon.hollow-step",
+      "signatureBoonId": "deity.chosen.feast"
+    }
+  ]
+}

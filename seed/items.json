@@ -1,0 +1,37 @@
+{
+  "$schema": "../schemas/types.ts#ItemTemplate",
+  "_note": "Placeholder catalog. Balance is undecided; numbers are illustrative only.",
+  "items": [
+    { "id": "10000000-0000-0000-0000-000000000001", "name": "Iron Shortsword",     "category": "weapon",     "weight": 3.0,  "slot": "weapon",   "capacityBonus": 0,   "rarity": "common"    },
+    { "id": "10000000-0000-0000-0000-000000000002", "name": "Oaken Quarterstaff",  "category": "weapon",     "weight": 4.0,  "slot": "weapon",   "capacityBonus": 0,   "rarity": "common"    },
+    { "id": "10000000-0000-0000-0000-000000000003", "name": "Hunter's Longbow",    "category": "weapon",     "weight": 2.5,  "slot": "weapon",   "capacityBonus": 0,   "rarity": "uncommon"  },
+    { "id": "10000000-0000-0000-0000-000000000004", "name": "Apprentice's Wand",   "category": "weapon",     "weight": 0.5,  "slot": "weapon",   "capacityBonus": 0,   "rarity": "common"    },
+    { "id": "10000000-0000-0000-0000-000000000005", "name": "Elven Steel Blade",   "category": "weapon",     "weight": 2.0,  "slot": "weapon",   "capacityBonus": 0,   "rarity": "rare"      },
+
+    { "id": "10000000-0000-0000-0000-000000000010", "name": "Padded Tunic",        "category": "armor",      "weight": 5.0,  "slot": "chest",    "capacityBonus": 0,   "rarity": "common"    },
+    { "id": "10000000-0000-0000-0000-000000000011", "name": "Chain Hauberk",       "category": "armor",      "weight": 18.0, "slot": "chest",    "capacityBonus": 0,   "rarity": "uncommon"  },
+    { "id": "10000000-0000-0000-0000-000000000012", "name": "Plated Cuirass",      "category": "armor",      "weight": 28.0, "slot": "chest",    "capacityBonus": 0,   "rarity": "rare"      },
+    { "id": "10000000-0000-0000-0000-000000000013", "name": "Forester's Cloak",   "category": "armor",      "weight": 1.5,  "slot": "cloak",    "capacityBonus": 0,   "rarity": "uncommon"  },
+    { "id": "10000000-0000-0000-0000-000000000014", "name": "Iron Helm",           "category": "armor",      "weight": 4.0,  "slot": "head",     "capacityBonus": 0,   "rarity": "common"    },
+    { "id": "10000000-0000-0000-0000-000000000015", "name": "Leather Boots",       "category": "armor",      "weight": 2.0,  "slot": "feet",     "capacityBonus": 0,   "rarity": "common"    },
+    { "id": "10000000-0000-0000-0000-000000000016", "name": "Steel Gauntlets",     "category": "armor",      "weight": 3.0,  "slot": "hands",    "capacityBonus": 0,   "rarity": "common"    },
+    { "id": "10000000-0000-0000-0000-000000000017", "name": "Greaves of Halgrim",  "category": "armor",      "weight": 6.0,  "slot": "legs",     "capacityBonus": 0,   "rarity": "rare"      },
+
+    { "id": "10000000-0000-0000-0000-000000000020", "name": "Healing Draught",     "category": "consumable", "weight": 0.3,  "slot": null,       "capacityBonus": 0,   "rarity": "common"    },
+    { "id": "10000000-0000-0000-0000-000000000021", "name": "Greater Healing",     "category": "consumable", "weight": 0.3,  "slot": null,       "capacityBonus": 0,   "rarity": "uncommon"  },
+    { "id": "10000000-0000-0000-0000-000000000022", "name": "Mana Tincture",       "category": "consumable", "weight": 0.3,  "slot": null,       "capacityBonus": 0,   "rarity": "common"    },
+    { "id": "10000000-0000-0000-0000-000000000023", "name": "Antidote Vial",       "category": "consumable", "weight": 0.2,  "slot": null,       "capacityBonus": 0,   "rarity": "common"    },
+    { "id": "10000000-0000-0000-0000-000000000024", "name": "Trail Rations",       "category": "consumable", "weight": 1.0,  "slot": null,       "capacityBonus": 0,   "rarity": "common"    },
+    { "id": "10000000-0000-0000-0000-000000000025", "name": "Lockpicks (set)",     "category": "consumable", "weight": 0.5,  "slot": null,       "capacityBonus": 0,   "rarity": "uncommon"  },
+
+    { "id": "10000000-0000-0000-0000-000000000030", "name": "Ring of Steady Hand", "category": "armor",      "weight": 0.1,  "slot": "ring1",    "capacityBonus": 0,   "rarity": "rare"      },
+    { "id": "10000000-0000-0000-0000-000000000031", "name": "Amulet of Witness",   "category": "armor",      "weight": 0.2,  "slot": "amulet",   "capacityBonus": 0,   "rarity": "uncommon"  },
+
+    { "id": "10000000-0000-0000-0000-000000000040", "name": "Pouch of Plenty",     "category": "bag",        "weight": 0.5,  "slot": null,       "capacityBonus": 50,  "rarity": "uncommon"  },
+    { "id": "10000000-0000-0000-0000-000000000041", "name": "Satchel of Holding",  "category": "bag",        "weight": 1.0,  "slot": null,       "capacityBonus": 100, "rarity": "rare"      },
+    { "id": "10000000-0000-0000-0000-000000000042", "name": "Vault of Endless Pockets", "category": "bag",   "weight": 1.0,  "slot": null,       "capacityBonus": 200, "rarity": "legendary" },
+
+    { "id": "10000000-0000-0000-0000-000000000050", "name": "Sealed Letter from the Magistrate", "category": "quest", "weight": 0, "slot": null, "capacityBonus": 0, "rarity": "common" },
+    { "id": "10000000-0000-0000-0000-000000000051", "name": "Half a Broken Medallion",            "category": "quest", "weight": 0, "slot": null, "capacityBonus": 0, "rarity": "uncommon" }
+  ]
+}

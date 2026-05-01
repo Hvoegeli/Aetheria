@@ -1,0 +1,142 @@
+{
+  "$schema": "../schemas/types.ts#Ability",
+  "_note": "v1.0 launch ability set for Fighter and Spell Caster. Numbers are placeholders pending balance ADRs.",
+  "abilities": [
+    {
+      "id": "fighter.basic-strike",
+      "classId": "fighter",
+      "name": "Strike",
+      "actionCost": "action",
+      "range": 1,
+      "description": "A standard melee attack with the equipped weapon.",
+      "effect": { "kind": "damage", "amount": 8, "damageType": "physical" }
+    },
+    {
+      "id": "fighter.power-strike",
+      "classId": "fighter",
+      "name": "Power Strike",
+      "actionCost": "action",
+      "range": 1,
+      "description": "A heavy two-handed swing. Higher damage, slower windup.",
+      "effect": { "kind": "damage", "amount": 14, "damageType": "physical" }
+    },
+    {
+      "id": "fighter.shield-stance",
+      "classId": "fighter",
+      "name": "Shield Stance",
+      "actionCost": "bonus",
+      "range": 0,
+      "description": "Adopt a defensive stance: +2 AC until end of next turn.",
+      "effect": { "kind": "buff", "stat": "ac", "magnitude": 2, "durationTurns": 2 }
+    },
+    {
+      "id": "fighter.berserker-stance",
+      "classId": "fighter",
+      "name": "Berserker Stance",
+      "actionCost": "bonus",
+      "range": 0,
+      "description": "Adopt an aggressive stance: +3 STR, -1 AC for 3 turns.",
+      "effect": { "kind": "buff", "stat": "str", "magnitude": 3, "durationTurns": 3 }
+    },
+    {
+      "id": "fighter.parry",
+      "classId": "fighter",
+      "name": "Parry",
+      "actionCost": "reaction",
+      "range": 1,
+      "description": "When struck in melee, halve the damage.",
+      "effect": { "kind": "buff", "stat": "ac", "magnitude": 4, "durationTurns": 1 }
+    },
+    {
+      "id": "fighter.shield-bash",
+      "classId": "fighter",
+      "name": "Shield Bash",
+      "actionCost": "action",
+      "range": 1,
+      "description": "Stagger an enemy: small damage and lose their reaction.",
+      "effect": { "kind": "debuff", "stat": "ac", "magnitude": 0, "durationTurns": 1 }
+    },
+    {
+      "id": "fighter.charge",
+      "classId": "fighter",
+      "name": "Charge",
+      "actionCost": "action",
+      "range": 4,
+      "description": "Move up to 4 tiles in a straight line and strike at the end.",
+      "effect": { "kind": "movement", "tilesGranted": 4 }
+    },
+
+    {
+      "id": "spell-caster.firebolt",
+      "classId": "spell-caster",
+      "name": "Firebolt",
+      "actionCost": "action",
+      "range": 6,
+      "description": "Hurl a mote of flame. Reliable ranged damage.",
+      "effect": { "kind": "damage", "amount": 9, "damageType": "fire" }
+    },
+    {
+      "id": "spell-caster.frost-snap",
+      "classId": "spell-caster",
+      "name": "Frost Snap",
+      "actionCost": "action",
+      "range": 5,
+      "description": "Freeze a tile briefly: damage and slow.",
+      "effect": { "kind": "damage", "amount": 6, "damageType": "cold" }
+    },
+    {
+      "id": "spell-caster.shatter",
+      "classId": "spell-caster",
+      "name": "Shatter",
+      "actionCost": "action",
+      "range": 4,
+      "description": "Breaks a single frozen target violently. Synergy with Frost Snap.",
+      "effect": { "kind": "damage", "amount": 16, "damageType": "force" }
+    },
+    {
+      "id": "spell-caster.arcane-shield",
+      "classId": "spell-caster",
+      "name": "Arcane Shield",
+      "actionCost": "bonus",
+      "range": 0,
+      "description": "Surround yourself with a shimmering shield: +3 AC for 3 turns.",
+      "effect": { "kind": "buff", "stat": "ac", "magnitude": 3, "durationTurns": 3 }
+    },
+    {
+      "id": "spell-caster.silvering-touch",
+      "classId": "spell-caster",
+      "name": "Silvering Touch",
+      "actionCost": "action",
+      "range": 1,
+      "description": "Heal an adjacent ally; mild positive energy damage to undead.",
+      "effect": { "kind": "heal", "amount": 12 }
+    },
+    {
+      "id": "spell-caster.web",
+      "classId": "spell-caster",
+      "name": "Web",
+      "actionCost": "action",
+      "range": 5,
+      "description": "Restrains a 2x2 area: targets cannot move until they break free.",
+      "effect": { "kind": "status", "statusId": "restrained", "durationTurns": 2 }
+    },
+    {
+      "id": "spell-caster.counterspell",
+      "classId": "spell-caster",
+      "name": "Counterspell",
+      "actionCost": "reaction",
+      "range": 6,
+      "description": "When an enemy casts a spell within range, attempt to negate it.",
+      "effect": { "kind": "debuff", "stat": "int", "magnitude": 0, "durationTurns": 1 }
+    },
+    {
+      "id": "spell-caster.misty-step",
+      "classId": "spell-caster",
+      "name": "Misty Step",
+      "actionCost": "bonus",
+      "range": 4,
+      "description": "Teleport up to 4 tiles to a visible empty space.",
+      "effect": { "kind": "movement", "tilesGranted": 4 }
+    }
+  ]
+}

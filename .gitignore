@@ -1,0 +1,73 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# IDE / editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node (tooling, validators)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Unity (client/) — see https://github.com/github/gitignore/blob/main/Unity.gitignore
+client/Library/
+client/Temp/
+client/Obj/
+client/Build/
+client/Builds/
+client/Logs/
+client/UserSettings/
+client/MemoryCaptures/
+client/[Aa]ssets/AssetStoreTools*
+
+# Unity-generated IDE project files (regenerated on Editor open)
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+sysinfo.txt
+
+# Crashlytics
+crashlytics-build.properties
+
+# Mobile build outputs
+*.apk
+*.aab
+*.ipa
+
+# Server (v2.0 — created at P6)
+server/**/dist/
+server/**/build/
+server/**/*.test.log
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Sensitive design / business / spoilers — kept local; never push.
+# To share with a private collaborator, move to a separate private repo or use `git add -f <file>`.
+docs/PRD.pdf
+docs/WORLD_BIBLE.md
+docs/ADR/0004-cosmology.md
+docs/CONTENT/
+docs/TASKS.md

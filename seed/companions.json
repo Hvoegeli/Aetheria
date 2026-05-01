@@ -1,0 +1,38 @@
+{
+  "$schema": "../schemas/types.ts#Companion",
+  "_note": "Placeholder companions for v1.0. Real names, backstories, and personal arcs are TBD per PRD §23. Replace before P2.",
+  "companions": [
+    {
+      "id": "20000000-0000-0000-0000-000000000001",
+      "characterId": "20000000-0000-0000-0000-0000000000a1",
+      "deityId": "00000000-0000-0000-0000-0000000000d3",
+      "loyalty": 50,
+      "alive": true,
+      "deathEventId": null,
+      "personalArcState": "not-started",
+      "_meta": {
+        "displayName": "Brenna Ironheart",
+        "race": "dwarf",
+        "classId": "fighter",
+        "deityName": "Halgrim Forge-Father",
+        "pitch": "A disgraced forge-knight searching for the smith who shamed her clan. Her arc resolves at a forge in the mountains; choosing whether to forgive or destroy the smith permanently shifts her loyalty and a faction reputation."
+      }
+    },
+    {
+      "id": "20000000-0000-0000-0000-000000000002",
+      "characterId": "20000000-0000-0000-0000-0000000000a2",
+      "deityId": "00000000-0000-0000-0000-0000000000d6",
+      "loyalty": 50,
+      "alive": true,
+      "deathEventId": null,
+      "personalArcState": "not-started",
+      "_meta": {
+        "displayName": "Caelum Veil",
+        "race": "tiefling",
+        "classId": "spell-caster",
+        "deityName": "Mara the Watching Flame",
+        "pitch": "A heretic apprentice fleeing a cabal that wants their tongue cut out. Their arc culminates in a confrontation with the cabal's archivist; the player chooses whether the lore is preserved, burned, or weaponized."
+      }
+    }
+  ]
+}
