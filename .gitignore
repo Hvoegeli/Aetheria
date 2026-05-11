@@ -4,6 +4,9 @@
 .Spotlight-V100
 .Trashes
 
+# Personal screenshots (kept local)
+Screenshots/
+
 # IDE / editors
 .vscode/
 .idea/
