@@ -8,4 +8,13 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SmokeTest.unity
     guid: d0724219665e54700a22e8501c3db968
+  - enabled: 1
+    path: Assets/Scenes/Inn.unity
+    guid: 4e5d7f03233d947b0b474f1d3f8b013e
+  - enabled: 1
+    path: Assets/Scenes/Mercantile.unity
+    guid: fc3e7d4af786241298aa8f4f9afc7962
+  - enabled: 1
+    path: Assets/Scenes/Forge.unity
+    guid: 12655cd878d664d2482868afea54306e
   m_configObjects: {}

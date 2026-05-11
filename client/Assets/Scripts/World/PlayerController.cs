@@ -1,4 +1,5 @@
 using UnityEngine;
+using Aetheria.UI;
 
 namespace Aetheria.World
 {
@@ -14,6 +15,12 @@ namespace Aetheria.World
 
         private void Update()
         {
+            if (IsBlockingUIOpen())
+            {
+                _inputAxis = Vector2.zero;
+                return;
+            }
+
             _inputAxis.x = Input.GetAxisRaw("Horizontal");
             _inputAxis.y = Input.GetAxisRaw("Vertical");
 
@@ -23,6 +30,13 @@ namespace Aetheria.World
             }
 
             transform.position += (Vector3)(_inputAxis * _moveSpeed * Time.deltaTime);
+        }
+
+        private static bool IsBlockingUIOpen()
+        {
+            if (DialoguePanel.Instance != null && DialoguePanel.Instance.IsOpen) return true;
+            if (TradingPanel.Instance != null && TradingPanel.Instance.IsOpen) return true;
+            return false;
         }
     }
 }

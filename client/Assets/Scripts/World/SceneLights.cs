@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
@@ -15,6 +16,9 @@ namespace Aetheria.World
     /// </summary>
     public class SceneLights : MonoBehaviour
     {
+        private readonly Dictionary<string, GameObject> _created = new();
+        public IReadOnlyDictionary<string, GameObject> CreatedLights => _created;
+
         public void TryApply()
         {
             System.Type light2DType = ResolveType("UnityEngine.Rendering.Universal.Light2D");
@@ -29,23 +33,26 @@ namespace Aetheria.World
                 intensity: 0.55f,
                 innerRadius: 0f, outerRadius: 0f);
 
-            CreateLight(light2DType, "InnLantern", new Vector3(-2.5f, -1.8f, 0),
-                lightTypeIndex: 3 /* Point */,
+            // Positions follow the iso building layout in SceneBootstrap (after
+            // dankey44 pack landed; iso tiles are 1×0.5 world units, so the
+            // playable area shrank versus the procedural-tile version).
+            CreateLight(light2DType, "InnLantern", new Vector3(-1f, -1.0f, 0),
+                lightTypeIndex: 3,
                 color: new Color(1f, 0.78f, 0.45f),
-                intensity: 1.4f,
-                innerRadius: 0.3f, outerRadius: 3.5f);
+                intensity: 0.7f,
+                innerRadius: 0.2f, outerRadius: 2.0f);
 
-            CreateLight(light2DType, "ForgeGlow", new Vector3(2.4f, -2.0f, 0),
-                lightTypeIndex: 3 /* Point */,
+            CreateLight(light2DType, "ForgeGlow", new Vector3(3f, 0.7f, 0),
+                lightTypeIndex: 3,
                 color: new Color(1f, 0.55f, 0.30f),
-                intensity: 1.2f,
-                innerRadius: 0.2f, outerRadius: 2.8f);
+                intensity: 0.7f,
+                innerRadius: 0.15f, outerRadius: 1.6f);
 
-            CreateLight(light2DType, "ShrineGlint", new Vector3(0f, -0.2f, 0),
-                lightTypeIndex: 3 /* Point */,
+            CreateLight(light2DType, "ShrineGlint", new Vector3(0.5f, 1.5f, 0),
+                lightTypeIndex: 3,
                 color: new Color(0.88f, 0.94f, 1f),
-                intensity: 0.6f,
-                innerRadius: 0.15f, outerRadius: 2.2f);
+                intensity: 0.35f,
+                innerRadius: 0.1f, outerRadius: 1.4f);
         }
 
         private void CreateLight(System.Type light2DType, string name, Vector3 worldPos,
@@ -62,6 +69,8 @@ namespace Aetheria.World
             TrySetField(light, "m_PointLightInnerRadius", innerRadius);
             TrySetField(light, "m_PointLightOuterRadius", outerRadius);
             TrySetField(light, "m_FalloffIntensity", 0.6f);
+
+            _created[name] = go;
         }
 
         private void TrySetField(object target, string fieldName, object value)
