@@ -1,0 +1,124 @@
+{
+  "quests": [
+    {
+      "id": "quest.find-foreman",
+      "kind": "main",
+      "title": "Find the Foreman",
+      "description": "Maela's husband, the foreman, went up to the abandoned mine and didn't come back. She wants you to find him.",
+      "giverId": "npc.maela",
+      "stages": [
+        {
+          "id": "stage.talk-vela",
+          "description": "Captain Vela holds the contract for the mine. Find her at the mine entrance.",
+          "objective": {
+            "kind": "talk",
+            "description": "Talk to Captain Vela",
+            "npcId": "npc.vela"
+          }
+        },
+        {
+          "id": "stage.enter-mine",
+          "description": "Enter the abandoned mine.",
+          "objective": {
+            "kind": "enter-zone",
+            "description": "Enter the abandoned mine",
+            "zoneId": "zone.mine"
+          }
+        },
+        {
+          "id": "stage.find-clue",
+          "description": "Find what's left of the foreman.",
+          "objective": {
+            "kind": "pickup",
+            "description": "Recover the foreman's lantern",
+            "itemId": "quest.foremans-lantern"
+          }
+        },
+        {
+          "id": "stage.report-vela",
+          "description": "His lantern was still warm. The body had no wounds. Tell Captain Vela what you found.",
+          "objective": {
+            "kind": "talk",
+            "description": "Report to Captain Vela",
+            "npcId": "npc.vela"
+          }
+        }
+      ],
+      "rewards": {
+        "gold": 50,
+        "items": [
+          { "itemId": "ingredient-iron-ore", "quantity": 2 }
+        ]
+      },
+      "onComplete": [],
+      "prerequisiteQuestIds": [],
+      "lockedByQuestIds": []
+    },
+    {
+      "id": "quest.travel-to-dalrheim",
+      "kind": "main",
+      "title": "Word from the Cleric",
+      "description": "Vela has heard rumors of an order that hunts old evils. Their cleric — Forsetmarr of the Order of Forseti — is in Dalrheim, the rustic city south of Stonecradle. Travel there and find him.",
+      "giverId": "npc.vela",
+      "stages": [
+        {
+          "id": "stage.travel-dalrheim",
+          "description": "Travel south to Dalrheim.",
+          "objective": {
+            "kind": "enter-zone",
+            "description": "Reach Dalrheim",
+            "zoneId": "zone.dalrheim"
+          }
+        },
+        {
+          "id": "stage.meet-forsetmarr",
+          "description": "Find Forsetmarr in Dalrheim and hear what he knows.",
+          "objective": {
+            "kind": "talk",
+            "description": "Talk to Forsetmarr",
+            "npcId": "npc.forsetmarr"
+          }
+        }
+      ],
+      "rewards": {
+        "gold": 30
+      },
+      "onComplete": [],
+      "prerequisiteQuestIds": ["quest.find-foreman"],
+      "lockedByQuestIds": []
+    },
+    {
+      "id": "quest.regin-legends",
+      "kind": "main",
+      "title": "Old Stories at the Pond",
+      "description": "Forsetmarr asked for the valley's old stories before he descends with you. Regin, the village's oldest miner, fishes a pond east of Stonecradle. Find him and listen.",
+      "giverId": "npc.forsetmarr",
+      "stages": [
+        {
+          "id": "stage.return-stonecradle",
+          "description": "Return to Stonecradle.",
+          "objective": {
+            "kind": "enter-zone",
+            "description": "Return to Stonecradle",
+            "zoneId": "zone.stonecradle"
+          }
+        },
+        {
+          "id": "stage.talk-regin",
+          "description": "Find Regin at the pond east of the village. Hear what he remembers.",
+          "objective": {
+            "kind": "talk",
+            "description": "Talk to Regin",
+            "npcId": "npc.regin"
+          }
+        }
+      ],
+      "rewards": {
+        "gold": 25
+      },
+      "onComplete": [],
+      "prerequisiteQuestIds": ["quest.travel-to-dalrheim"],
+      "lockedByQuestIds": []
+    }
+  ]
+}

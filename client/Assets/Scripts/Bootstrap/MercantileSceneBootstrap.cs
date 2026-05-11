@@ -1,0 +1,167 @@
+using UnityEngine;
+using Aetheria.World;
+using Aetheria.UI;
+
+namespace Aetheria.Bootstrap
+{
+    /// <summary>
+    /// Interior of the Mercantile (Aldric's shop). Stone-floor common room
+    /// with the merchant behind a counter, plus an exit door. Smoke-test only.
+    /// </summary>
+    public class MercantileSceneBootstrap : MonoBehaviour
+    {
+        private GameObject _player;
+
+        private const string MWTiles = "Art/miniature-world/Tiles/";
+
+        private void Awake()
+        {
+            BuildInteriorFloor();
+            BuildMerchant();
+            BuildExitDoor();
+            _player = BuildPlayer();
+            BuildDialoguePanel();
+            BuildTradingPanel();
+            ConfigureMainCamera(_player.transform);
+        }
+
+        private void BuildInteriorFloor()
+        {
+            Sprite stone = Resources.Load<Sprite>(MWTiles + "Rock Block 1");
+            if (stone == null) stone = IsometricSpriteFactory.CreateDiamondTile(new Color(0.55f, 0.55f, 0.58f));
+
+            Sprite stoneAlt = Resources.Load<Sprite>(MWTiles + "Rock Block 2");
+            if (stoneAlt == null) stoneAlt = IsometricSpriteFactory.CreateDiamondTile(new Color(0.50f, 0.50f, 0.53f));
+
+            Transform floorRoot = new GameObject("Floor").transform;
+            floorRoot.SetParent(transform, worldPositionStays: false);
+
+            for (int tx = -4; tx <= 4; tx++)
+            {
+                for (int ty = -4; ty <= 4; ty++)
+                {
+                    Sprite chosen = ((tx + ty) & 1) == 0 ? stone : stoneAlt;
+                    GameObject t = new GameObject($"Tile_{tx}_{ty}");
+                    t.transform.SetParent(floorRoot, worldPositionStays: false);
+                    t.transform.position = IsometricGrid.TileToWorld(tx, ty, z: 0f);
+                    SpriteRenderer r = t.AddComponent<SpriteRenderer>();
+                    r.sprite = chosen;
+                    r.sortingOrder = -500 - (tx + ty);
+                }
+            }
+        }
+
+        private void BuildMerchant()
+        {
+            int tx = 0;
+            int ty = 2;
+            GameObject root = new GameObject("NPC-aldric");
+            root.transform.SetParent(transform, worldPositionStays: false);
+            root.transform.position = IsometricGrid.TileToWorld(tx, ty, z: 0f);
+
+            GameObject spriteGo = new GameObject("Sprite");
+            spriteGo.transform.SetParent(root.transform, worldPositionStays: false);
+            spriteGo.transform.localScale = Vector3.one * 0.6f;
+            SpriteRenderer renderer = spriteGo.AddComponent<SpriteRenderer>();
+            renderer.sprite = IsometricSpriteFactory.CreatePixelCharacter(
+                skin: new Color(0.85f, 0.72f, 0.58f),
+                tunic: new Color(0.30f, 0.45f, 0.35f),
+                trousers: new Color(0.22f, 0.18f, 0.14f),
+                cape: new Color(0.50f, 0.40f, 0.20f),
+                helmet: new Color(0.65f, 0.55f, 0.35f));
+            renderer.sortingOrder = Mathf.RoundToInt(-root.transform.position.y * 100f);
+
+            MerchantNPC merchant = root.AddComponent<MerchantNPC>();
+            merchant.ConfigureMerchant(
+                id: "npc.aldric",
+                displayName: "Aldric the Merchant",
+                stock: new[]
+                {
+                    new MerchantNPC.Stock { ItemId = "potion-minor-heal", Quantity = 5 },
+                    new MerchantNPC.Stock { ItemId = "potion-stamina", Quantity = 2 },
+                    new MerchantNPC.Stock { ItemId = "food-bread", Quantity = 6 },
+                    new MerchantNPC.Stock { ItemId = "food-stew", Quantity = 2 },
+                    new MerchantNPC.Stock { ItemId = "ingredient-herb", Quantity = 4 },
+                    new MerchantNPC.Stock { ItemId = "weapon-dagger", Quantity = 1 },
+                    new MerchantNPC.Stock { ItemId = "trinket-charm", Quantity = 1 },
+                },
+                dialogueLines: new[] { "(merchant — talk opens trade)" });
+        }
+
+        private void BuildExitDoor()
+        {
+            GameObject door = new GameObject("ExitDoor");
+            door.transform.SetParent(transform, worldPositionStays: false);
+            door.transform.position = IsometricGrid.TileToWorld(0, -4, z: 0f);
+            door.AddComponent<ExitDoorTrigger>();
+
+            GameObject mark = new GameObject("DoorMark");
+            mark.transform.SetParent(door.transform, worldPositionStays: false);
+            SpriteRenderer r = mark.AddComponent<SpriteRenderer>();
+            r.sprite = IsometricSpriteFactory.CreateIsometricBlock(
+                topColor: new Color(0.30f, 0.20f, 0.15f),
+                leftFaceColor: new Color(0.55f, 0.40f, 0.25f),
+                rightFaceColor: new Color(0.40f, 0.28f, 0.20f),
+                blockHeightPx: 32);
+            r.sortingOrder = Mathf.RoundToInt(-door.transform.position.y * 100f);
+        }
+
+        private GameObject BuildPlayer()
+        {
+            GameObject root = new GameObject("Player");
+            root.transform.SetParent(transform, worldPositionStays: false);
+            root.transform.position = IsometricGrid.TileToWorld(0, -3, z: 0f);
+
+            GameObject spriteGo = new GameObject("Sprite");
+            spriteGo.transform.SetParent(root.transform, worldPositionStays: false);
+            spriteGo.transform.localScale = Vector3.one * 0.6f;
+            SpriteRenderer renderer = spriteGo.AddComponent<SpriteRenderer>();
+            renderer.sprite = IsometricSpriteFactory.CreatePixelCharacter(
+                skin: new Color(0.92f, 0.78f, 0.62f),
+                tunic: new Color(0.62f, 0.20f, 0.18f),
+                trousers: new Color(0.30f, 0.22f, 0.18f),
+                cape: new Color(0.78f, 0.18f, 0.18f),
+                helmet: new Color(0.75f, 0.75f, 0.78f));
+
+            PlayerController controller = root.AddComponent<PlayerController>();
+            PixelCharacterBob bob = root.AddComponent<PixelCharacterBob>();
+            bob.Wire(controller, spriteGo.transform);
+            root.AddComponent<PlayerInteraction>();
+            YSort sort = root.AddComponent<YSort>();
+            sort.Wire(renderer);
+            return root;
+        }
+
+        private void BuildDialoguePanel()
+        {
+            GameObject panel = new GameObject("DialoguePanel");
+            panel.AddComponent<DialoguePanel>();
+        }
+
+        private void BuildTradingPanel()
+        {
+            GameObject panel = new GameObject("TradingPanel");
+            panel.AddComponent<TradingPanel>();
+        }
+
+        private void ConfigureMainCamera(Transform target)
+        {
+            Camera cam = Camera.main;
+            if (cam == null)
+            {
+                GameObject camGo = new GameObject("Main Camera");
+                camGo.tag = "MainCamera";
+                cam = camGo.AddComponent<Camera>();
+            }
+            cam.orthographic = true;
+            cam.orthographicSize = 3f;
+            cam.backgroundColor = new Color(0.07f, 0.06f, 0.05f);
+
+            CameraFollow2D follow = cam.GetComponent<CameraFollow2D>();
+            if (follow == null) follow = cam.gameObject.AddComponent<CameraFollow2D>();
+            follow.SetTarget(target);
+
+            PixelCameraSetup.Apply(cam, assetsPPU: 32, refResolutionX: 480, refResolutionY: 270);
+        }
+    }
+}

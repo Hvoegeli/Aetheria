@@ -183,16 +183,72 @@ export type QuestId = string;
 
 export type QuestKind = "main" | "side" | "bounty" | "world" | "achievement";
 
+// Catalog (definition) — authored content loaded from seed/quests.json.
+// Player progress against a quest lives in PlayerQuestState (below).
+
 export interface Quest {
   id: QuestId;
   kind: QuestKind;
   title: string;
-  state: QuestState;
-  choices: QuestChoice[];
-  favorRewards?: Record<Uuid, number>; // deityId → favor delta on completion
-  reputationRewards?: Record<Uuid, number>; // factionId → rep delta
+  description: string;
+  giverId?: string;             // npc id that offers the quest
+  stages: QuestStage[];
+  rewards?: QuestReward;
+  onComplete?: QuestEvent[];
+  prerequisiteQuestIds?: QuestId[];
+  lockedByQuestIds?: QuestId[];   // mutually-exclusive: if any are Active/Completed, this quest is unavailable
+  // Legacy fields (still referenced by Player.quests pre-engine; keep optional
+  // for back-compat — engine writes go to PlayerQuestState instead).
+  state?: QuestState;
+  choices?: QuestChoice[];
+  favorRewards?: Record<Uuid, number>;
+  reputationRewards?: Record<Uuid, number>;
 }
 
+export type QuestObjectiveKind = "talk" | "enter-zone" | "pickup" | "kill" | "deliver";
+
+export interface QuestObjective {
+  kind: QuestObjectiveKind;
+  description: string;
+  npcId?: string;
+  zoneId?: string;
+  itemId?: ItemId;
+  count?: number;
+}
+
+export interface QuestStage {
+  id: string;
+  description: string;
+  objective: QuestObjective;
+}
+
+export interface QuestReward {
+  gold?: number;
+  items?: { itemId: ItemId; quantity: number }[];
+  favorDeltas?: Record<Uuid, number>;
+  repDeltas?: Record<Uuid, number>;
+  xp?: number;
+}
+
+// Engine-fired events on stage transitions / quest completion.
+export type QuestEvent =
+  | { kind: "spawn-npc"; npcId: string; tx: number; ty: number }
+  | { kind: "give-item"; itemId: ItemId; quantity: number }
+  | { kind: "unlock-quest"; questId: QuestId };
+
+export type QuestStatus = "inactive" | "available" | "in-progress" | "completed" | "failed";
+
+export interface PlayerQuestState {
+  questId: QuestId;
+  status: QuestStatus;
+  currentStageIndex: number;
+  choicesMade: string[];
+  startedAtIso?: string;
+  completedAtIso?: string;
+}
+
+// Legacy QuestState — retained because Quest.state still references it for
+// pre-engine save records. New code should use QuestStatus.
 export type QuestState =
   | "available"
   | "active"
