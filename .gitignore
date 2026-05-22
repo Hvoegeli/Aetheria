@@ -72,5 +72,6 @@ server/**/*.test.log
 docs/PRD.pdf
 docs/WORLD_BIBLE.md
 docs/ADR/0004-cosmology.md
+docs/ADR/0008-pantheon-structure-roster-naming.md
 docs/CONTENT/
 docs/TASKS.md
