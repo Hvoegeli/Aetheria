@@ -346,13 +346,52 @@ namespace Aetheria.World
         /// </summary>
         public static Sprite CreatePixelCharacter(Color skin, Color tunic, Color trousers, Color cape, Color helmet)
         {
-            int w = 28;
-            int h = 40;
+            int w = CharacterWidthPx;
+            int h = CharacterHeightPx;
             Texture2D tex = NewTex(w, h);
             Color[] pixels = new Color[w * h];
             for (int i = 0; i < pixels.Length; i++) pixels[i] = Color.clear;
 
-            // Coordinates: 0,0 = bottom-left.
+            DrawCharacterBody(pixels, w, skin, tunic, trousers, cape, helmet);
+            ApplyOutline(pixels, w, h, new Color(0.05f, 0.05f, 0.07f, 1f));
+
+            tex.SetPixels(pixels);
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0f), Ppu);
+        }
+
+        /// <summary>
+        /// Outfit-aware character: the same base body as the colour overload,
+        /// plus a role garment layer (apron / leather apron / robe / belt / mail
+        /// / coat). Purely additive — the colour overload above is unchanged, so
+        /// existing call sites render identically until they opt in.
+        ///
+        /// §23: the Priest garment is a plain robe + hood with NO deity
+        /// iconography — the pantheon is an open question.
+        /// </summary>
+        public static Sprite CreatePixelCharacter(VillagerOutfit outfit)
+        {
+            int w = CharacterWidthPx;
+            int h = CharacterHeightPx;
+            Texture2D tex = NewTex(w, h);
+            Color[] pixels = new Color[w * h];
+            for (int i = 0; i < pixels.Length; i++) pixels[i] = Color.clear;
+
+            DrawCharacterBody(pixels, w, outfit.Skin, outfit.Tunic, outfit.Trousers, outfit.Cape, outfit.Accent);
+            DrawGarment(pixels, w, outfit);
+            ApplyOutline(pixels, w, h, new Color(0.05f, 0.05f, 0.07f, 1f));
+
+            tex.SetPixels(pixels);
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0f), Ppu);
+        }
+
+        public const int CharacterWidthPx = 28;
+        public const int CharacterHeightPx = 40;
+
+        // The base character. Coordinates: 0,0 = bottom-left of a 28x40 sprite.
+        private static void DrawCharacterBody(Color[] pixels, int w, Color skin, Color tunic, Color trousers, Color cape, Color helmet)
+        {
             // Boots
             FillRect(pixels, w, 9, 0, 4, 3, trousers * 0.6f);
             FillRect(pixels, w, 15, 0, 4, 3, trousers * 0.6f);
@@ -369,18 +408,54 @@ namespace Aetheria.World
             FillRect(pixels, w, 20, 12, 2, 7, tunic * 0.85f);
             // Head
             FillRect(pixels, w, 10, 22, 8, 8, skin);
-            // Helmet (top bar across head)
+            // Helmet / hair bar (top bar across head)
             FillRect(pixels, w, 9, 28, 10, 4, helmet);
             FillRect(pixels, w, 9, 27, 10, 1, helmet * 0.7f);
             // Eyes
             pixels[24 * w + 12] = Color.black;
             pixels[24 * w + 15] = Color.black;
-            // Outline pass — darken any pixel adjacent to a transparent one.
-            ApplyOutline(pixels, w, h, new Color(0.05f, 0.05f, 0.07f, 1f));
+        }
 
-            tex.SetPixels(pixels);
-            tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0f), Ppu);
+        // Paints a role-specific garment over the torso/body. Generic = none.
+        private static void DrawGarment(Color[] pixels, int w, VillagerOutfit o)
+        {
+            Color g = o.Garment;
+            switch (o.Role)
+            {
+                case VillagerRole.Innkeeper:
+                    // Apron bib over the front torso + skirt below the belt.
+                    FillRect(pixels, w, 10, 3, 8, 12, g);
+                    FillRect(pixels, w, 11, 15, 6, 6, g * 0.95f);
+                    break;
+                case VillagerRole.Smith:
+                    // Heavy leather apron, broad and dark, with a bib strap.
+                    FillRect(pixels, w, 9, 4, 10, 15, g);
+                    FillRect(pixels, w, 12, 19, 4, 2, g * 0.8f);
+                    break;
+                case VillagerRole.Priest:
+                    // Long plain robe to the floor (over trousers) + a hood.
+                    FillRect(pixels, w, 8, 0, 12, 12, o.Tunic);
+                    FillRect(pixels, w, 9, 26, 10, 7, g);
+                    break;
+                case VillagerRole.Farmer:
+                    // A leather belt line across the tunic.
+                    FillRect(pixels, w, 8, 12, 12, 1, g);
+                    break;
+                case VillagerRole.Guard:
+                    // Mail over the torso + simple pauldrons.
+                    FillRect(pixels, w, 8, 13, 12, 7, g);
+                    FillRect(pixels, w, 6, 18, 4, 2, g * 0.9f);
+                    FillRect(pixels, w, 18, 18, 4, 2, g * 0.9f);
+                    break;
+                case VillagerRole.Merchant:
+                    // A long open coat down both sides over the tunic.
+                    FillRect(pixels, w, 7, 2, 3, 18, g);
+                    FillRect(pixels, w, 18, 2, 3, 18, g);
+                    break;
+                case VillagerRole.Generic:
+                default:
+                    break;
+            }
         }
 
         // ---

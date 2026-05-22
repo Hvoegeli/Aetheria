@@ -26,17 +26,26 @@
           }
         },
         {
-          "id": "stage.find-clue",
-          "description": "Find what's left of the foreman.",
+          "id": "stage.find-satchel",
+          "description": "Search the mine entrance for any sign of the foreman.",
           "objective": {
             "kind": "pickup",
-            "description": "Recover the foreman's lantern",
-            "itemId": "quest.foremans-lantern"
+            "description": "Examine the foreman's satchel",
+            "itemId": "quest.foremans-satchel"
+          }
+        },
+        {
+          "id": "stage.find-foreman-body",
+          "description": "Follow the cart tracks deeper into the mine.",
+          "objective": {
+            "kind": "pickup",
+            "description": "Examine the foreman's body",
+            "itemId": "quest.foremans-bauble"
           }
         },
         {
           "id": "stage.report-vela",
-          "description": "His lantern was still warm. The body had no wounds. Tell Captain Vela what you found.",
+          "description": "The body had no wounds, but you found a strange bauble on him. Tell Captain Vela what you found.",
           "objective": {
             "kind": "talk",
             "description": "Report to Captain Vela",

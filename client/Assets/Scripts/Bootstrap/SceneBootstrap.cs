@@ -324,7 +324,9 @@ namespace Aetheria.Bootstrap
             BuildingRecolorer.Palette shrinePal = BuildingRecolorer.DefaultPalette();
             shrinePal.Stone = new Color(0.74f, 0.72f, 0.70f);    // pale limestone
             shrinePal.Slate = new Color(0.26f, 0.30f, 0.40f);    // deep slate
-            PlaceRecoloredBuilding("Shrine", MWHouses + "#1 Tower", tx: 1, ty: 1, palette: shrinePal);
+            GameObject shrine = PlaceRecoloredBuilding("Shrine", MWHouses + "#1 Tower", tx: 1, ty: 1, palette: shrinePal);
+            DoorTrigger shrineDoor = shrine.AddComponent<DoorTrigger>();
+            shrineDoor.Configure(buildingName: "the Shrine", interiorSceneName: "Shrine", interactRange: 1.4f);
 
             BuildingRecolorer.Palette forgePal = BuildingRecolorer.DefaultPalette();
             forgePal.Stone = new Color(0.50f, 0.48f, 0.46f);     // soot-darkened
@@ -335,7 +337,9 @@ namespace Aetheria.Bootstrap
 
             BuildingRecolorer.Palette bigHousePal = BuildingRecolorer.DefaultPalette();
             bigHousePal.Stone = new Color(0.62f, 0.58f, 0.56f);
-            PlaceRecoloredBuilding("BigHouse", MWHouses + "#1 Big House", tx: -3, ty: 4, palette: bigHousePal);
+            GameObject bigHouse = PlaceRecoloredBuilding("BigHouse", MWHouses + "#1 Big House", tx: -3, ty: 4, palette: bigHousePal);
+            DoorTrigger bigHouseDoor = bigHouse.AddComponent<DoorTrigger>();
+            bigHouseDoor.Configure(buildingName: "the Big House", interiorSceneName: "BigHouse", interactRange: 1.4f);
 
             BuildingRecolorer.Palette mercPal = BuildingRecolorer.DefaultPalette();
             mercPal.Stone = new Color(0.66f, 0.62f, 0.56f);      // sandier
@@ -450,7 +454,7 @@ namespace Aetheria.Bootstrap
                     "Listen more than you speak today, child.",
                     "Halgrim turns his face when the bell rings on its own.",
                     "Whatever path you walk, walk it knowing.",
-                });
+                }, role: VillagerRole.Priest);
 
             // Canonical Stonecradle NPCs from docs/CONTENT/stonecradle.md.
 
@@ -485,7 +489,8 @@ namespace Aetheria.Bootstrap
                     "Take this contract. Hold it tight — it's the only thing the mine respects.",
                     "Mine's just up the path. Don't dawdle. Cold's getting in.",
                 },
-                altLinesAfterQuest: "quest.find-foreman");
+                altLinesAfterQuest: "quest.find-foreman",
+                role: VillagerRole.Guard);
 
             // Regin — old miner, fishes the pond east of the village at the
             // foot of the east range (per Harrison 2026-05-03). Gateway from
@@ -516,7 +521,7 @@ namespace Aetheria.Bootstrap
                     "Wheat's coming in slow this year. Cold's not normal.",
                     "Heard about the foreman. Mine's no place for the living, even before that.",
                     "If you're heading north, take a hay-twist for the road. Burns warm.",
-                });
+                }, role: VillagerRole.Farmer);
 
             BuildQuestNPC("npc.maela", "Maela", tx: -2, ty: 1,
                 tunic: new Color(0.55f, 0.40f, 0.35f),
@@ -541,7 +546,8 @@ namespace Aetheria.Bootstrap
 
         private void BuildQuestNPC(string id, string displayName, int tx, int ty,
             Color tunic, Color trousers, Color cape, Color helmet, string[] lines,
-            string offersQuestId, string offersQuestTitle, string[] altLines, string altLinesAfterQuest)
+            string offersQuestId, string offersQuestTitle, string[] altLines, string altLinesAfterQuest,
+            VillagerRole role = VillagerRole.Generic)
         {
             GameObject root = new GameObject($"NPC-{id}");
             root.transform.SetParent(transform, worldPositionStays: false);
@@ -552,8 +558,9 @@ namespace Aetheria.Bootstrap
             spriteGo.transform.localScale = Vector3.one * CharacterScale;
             SpriteRenderer renderer = spriteGo.AddComponent<SpriteRenderer>();
             renderer.sprite = IsometricSpriteFactory.CreatePixelCharacter(
-                skin: new Color(0.92f, 0.78f, 0.62f),
-                tunic: tunic, trousers: trousers, cape: cape, helmet: helmet);
+                VillagerOutfit.ForRole(role,
+                    skin: new Color(0.92f, 0.78f, 0.62f),
+                    tunic: tunic, trousers: trousers, cape: cape, accent: helmet));
             renderer.sortingOrder = Mathf.RoundToInt(-root.transform.position.y * 100f);
 
             NPC npc = root.AddComponent<NPC>();
@@ -561,7 +568,8 @@ namespace Aetheria.Bootstrap
         }
 
         private void BuildMerchantNPC(string id, string displayName, int tx, int ty,
-            Color tunic, Color trousers, Color cape, Color helmet, MerchantNPC.Stock[] stock)
+            Color tunic, Color trousers, Color cape, Color helmet, MerchantNPC.Stock[] stock,
+            VillagerRole role = VillagerRole.Merchant)
         {
             GameObject root = new GameObject($"NPC-{id}");
             root.transform.SetParent(transform, worldPositionStays: false);
@@ -572,8 +580,9 @@ namespace Aetheria.Bootstrap
             spriteGo.transform.localScale = Vector3.one * CharacterScale;
             SpriteRenderer renderer = spriteGo.AddComponent<SpriteRenderer>();
             renderer.sprite = IsometricSpriteFactory.CreatePixelCharacter(
-                skin: new Color(0.92f, 0.78f, 0.62f),
-                tunic: tunic, trousers: trousers, cape: cape, helmet: helmet);
+                VillagerOutfit.ForRole(role,
+                    skin: new Color(0.92f, 0.78f, 0.62f),
+                    tunic: tunic, trousers: trousers, cape: cape, accent: helmet));
             renderer.sortingOrder = Mathf.RoundToInt(-root.transform.position.y * 100f);
 
             MerchantNPC merchant = root.AddComponent<MerchantNPC>();
@@ -582,7 +591,8 @@ namespace Aetheria.Bootstrap
         }
 
         private void BuildNPC(string id, string displayName, int tx, int ty,
-            Color tunic, Color trousers, Color cape, Color helmet, string[] lines)
+            Color tunic, Color trousers, Color cape, Color helmet, string[] lines,
+            VillagerRole role = VillagerRole.Generic)
         {
             GameObject root = new GameObject($"NPC-{id}");
             root.transform.SetParent(transform, worldPositionStays: false);
@@ -593,8 +603,9 @@ namespace Aetheria.Bootstrap
             spriteGo.transform.localScale = Vector3.one * CharacterScale;
             SpriteRenderer renderer = spriteGo.AddComponent<SpriteRenderer>();
             renderer.sprite = IsometricSpriteFactory.CreatePixelCharacter(
-                skin: new Color(0.92f, 0.78f, 0.62f),
-                tunic: tunic, trousers: trousers, cape: cape, helmet: helmet);
+                VillagerOutfit.ForRole(role,
+                    skin: new Color(0.92f, 0.78f, 0.62f),
+                    tunic: tunic, trousers: trousers, cape: cape, accent: helmet));
             renderer.sortingOrder = Mathf.RoundToInt(-root.transform.position.y * 100f);
 
             NPC npc = root.AddComponent<NPC>();

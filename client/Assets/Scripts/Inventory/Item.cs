@@ -53,6 +53,7 @@ namespace Aetheria.Inventory
             ["trinket-charm"] = new Item { Id = "trinket-charm", DisplayName = "Halgrim's-Anvil Charm", Category = ItemCategory.Trinket, BasePrice = 6, Description = "Smith-blessed iron knot. Says you grew up here." },
             ["armor-leather-brigandine"] = new Item { Id = "armor-leather-brigandine", DisplayName = "Leather Brigandine", Category = ItemCategory.Armor, BasePrice = 30, Description = "Studded leather. Stops a knife, slows an axe." },
             ["tool-smith-hammer"] = new Item { Id = "tool-smith-hammer", DisplayName = "Smith's Hammer", Category = ItemCategory.Trinket, BasePrice = 18, Description = "Volundr's spare. Heavy. Comes with a story." },
+            ["quest.foremans-bauble"] = new Item { Id = "quest.foremans-bauble", DisplayName = "Strange Bauble", Category = ItemCategory.Quest, BasePrice = 0, Description = "Found on the foreman. Cold to the touch, even down here. You don't recognize the make." },
         };
 
         public static Item Get(string id)

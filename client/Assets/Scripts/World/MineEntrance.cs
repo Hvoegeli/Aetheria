@@ -5,19 +5,15 @@ using Aetheria.UI;
 namespace Aetheria.World
 {
     /// <summary>
-    /// Mine-entrance interactable. Acts as both the gate (won't trigger
-    /// without the find-foreman quest accepted) and the simulated mine
-    /// interior until TASK-0005 ships real combat. On E press with the
-    /// quest active, fires the enter-zone + pickup objectives in sequence
-    /// so the engine advances the player from "enter mine" → "find clue"
-    /// → "report to Vela" in one narrative beat.
+    /// Mine-entrance interactable and gate. Won't open without the
+    /// find-foreman quest accepted. On E press with the quest active it
+    /// transitions into the real Mine interior scene (preserving the village
+    /// position); the mine's own interactables fire the quest objectives.
     /// </summary>
     public class MineEntrance : MonoBehaviour
     {
         [SerializeField] private float _interactRange = 1.5f;
         [SerializeField] private string _gateQuestId = "quest.find-foreman";
-        [SerializeField] private string _zoneId = "zone.mine";
-        [SerializeField] private string _clueItemId = "quest.foremans-lantern";
 
         private Transform _player;
         private GUIStyle _hintStyle;
@@ -40,14 +36,7 @@ namespace Aetheria.World
             {
                 if (QuestEngine.IsAccepted(_gateQuestId))
                 {
-                    // Simulated mine interior until TASK-0005. Drive both the
-                    // enter-zone and the clue pickup in one beat — narrative
-                    // fade-to-black equivalent for the smoke test.
-                    DialoguePanel.Instance?.ShowToast(
-                        "You enter the abandoned shaft. The foreman is dead — no wound. His lantern is still warm.",
-                        seconds: 4f);
-                    QuestEngine.Notify("enter-zone", _zoneId);
-                    QuestEngine.Notify("pickup", _clueItemId);
+                    SceneTransition.EnterInterior("Mine", _player.position);
                 }
                 else
                 {

@@ -74,11 +74,12 @@ namespace Aetheria.Bootstrap
             spriteGo.transform.localScale = Vector3.one * 0.6f;
             SpriteRenderer renderer = spriteGo.AddComponent<SpriteRenderer>();
             renderer.sprite = IsometricSpriteFactory.CreatePixelCharacter(
-                skin: new Color(0.92f, 0.78f, 0.62f),
-                tunic: new Color(0.55f, 0.20f, 0.18f),
-                trousers: new Color(0.35f, 0.28f, 0.22f),
-                cape: new Color(0.30f, 0.25f, 0.20f),
-                helmet: new Color(0.85f, 0.72f, 0.45f));
+                VillagerOutfit.ForRole(VillagerRole.Innkeeper,
+                    skin: new Color(0.92f, 0.78f, 0.62f),
+                    tunic: new Color(0.55f, 0.20f, 0.18f),
+                    trousers: new Color(0.35f, 0.28f, 0.22f),
+                    cape: new Color(0.30f, 0.25f, 0.20f),
+                    accent: new Color(0.85f, 0.72f, 0.45f)));
             renderer.sortingOrder = Mathf.RoundToInt(-root.transform.position.y * 100f);
 
             NPC npc = root.AddComponent<NPC>();

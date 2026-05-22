@@ -64,11 +64,12 @@ namespace Aetheria.Bootstrap
             spriteGo.transform.localScale = Vector3.one * 0.6f;
             SpriteRenderer renderer = spriteGo.AddComponent<SpriteRenderer>();
             renderer.sprite = IsometricSpriteFactory.CreatePixelCharacter(
-                skin: new Color(0.85f, 0.72f, 0.58f),
-                tunic: new Color(0.30f, 0.45f, 0.35f),
-                trousers: new Color(0.22f, 0.18f, 0.14f),
-                cape: new Color(0.50f, 0.40f, 0.20f),
-                helmet: new Color(0.65f, 0.55f, 0.35f));
+                VillagerOutfit.ForRole(VillagerRole.Merchant,
+                    skin: new Color(0.85f, 0.72f, 0.58f),
+                    tunic: new Color(0.30f, 0.45f, 0.35f),
+                    trousers: new Color(0.22f, 0.18f, 0.14f),
+                    cape: new Color(0.50f, 0.40f, 0.20f),
+                    accent: new Color(0.65f, 0.55f, 0.35f)));
             renderer.sortingOrder = Mathf.RoundToInt(-root.transform.position.y * 100f);
 
             MerchantNPC merchant = root.AddComponent<MerchantNPC>();
